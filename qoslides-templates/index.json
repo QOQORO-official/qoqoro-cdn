@@ -1,0 +1,37 @@
+{
+ "version": 1,
+ "templates": [
+  {
+   "id": "weekly-report",
+   "name": "Weekly Report",
+   "family": "Science Tokyo · Majima-Izawa Lab",
+   "description": "This week's research progress: this week / next week, response to comments, plan vs results, progress with decisions needed, raw data.",
+   "file": "science-tokyo-weekly-report.json",
+   "slides": 12
+  },
+  {
+   "id": "paper-intro",
+   "name": "Paper Introduction",
+   "family": "Science Tokyo · Majima-Izawa Lab",
+   "description": "Presenting a reference paper: why this paper, its background and objectives, concept, methods, results, discussion points, relevance to our work.",
+   "file": "science-tokyo-paper-intro.json",
+   "slides": 12
+  },
+  {
+   "id": "research-intro",
+   "name": "Research Introduction",
+   "family": "Science Tokyo · Majima-Izawa Lab",
+   "description": "Accumulated progress and understanding: background, objective, device, methods, progress timeline, results, mechanism and model, summary and next plan.",
+   "file": "science-tokyo-research-intro.json",
+   "slides": 13
+  },
+  {
+   "id": "blank",
+   "name": "Blank (Science Tokyo)",
+   "family": "Science Tokyo · Majima-Izawa Lab",
+   "description": "A cover and one content slide with the template's layouts.",
+   "file": "science-tokyo-blank.json",
+   "slides": 2
+  }
+ ]
+}

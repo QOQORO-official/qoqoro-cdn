@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Admin Account · QOQORO</title>
+<style>
+  :root { font: 14px system-ui, -apple-system, sans-serif; color: #273044; background: #f6f7fb; --accent: #a41b36; --line: #dce1eb; }
+  * { box-sizing: border-box; }
+  body.setup-page { margin: 0; display: block; min-height: 100dvh; overflow-y: auto; }
+  .workspace-setup { display: flex; flex-direction: column; width: 100%; max-width: 520px; margin: 9vh auto; padding: 28px; background: #ffffff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 32px rgba(15, 23, 42, .06); }
+  .setup-badge { display: inline-block; align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #f9ecef; color: var(--accent); font-size: 12px; font-weight: 600; margin-bottom: 12px; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  .lead { margin: 0 0 18px; color: #52607a; line-height: 1.5; }
+  label { display: grid; gap: 5px; margin: 12px 0; font-size: 12px; font-weight: 600; }
+  input { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 7px; background: white; color: inherit; padding: 10px; font: inherit; font-weight: 400; }
+  input:focus { outline: 2px solid color-mix(in srgb, var(--accent) 25%, transparent); border-color: var(--accent); }
+  .hint { margin: 6px 0 14px; font-size: 12px; color: #5d6679; }
+  button { cursor: pointer; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); padding: 10px 16px; color: #fff; font: inherit; font-weight: 600; }
+  button:hover { opacity: .94; }
+  button:disabled { opacity: .5; cursor: wait; }
+  #message { margin: 12px 0 0; min-height: 20px; color: #b91c1c; overflow-wrap: anywhere; }
+</style>
+</head>
+<body class="setup-page">
+<main class="workspace-setup">
+  <span class="setup-badge">First-time setup</span>
+  <h1>Create your QOQORO admin account</h1>
+  <p class="lead">Choose an administrator username and password to protect your local QOQORO workspace and documents.</p>
+  <form autocomplete="on" method="post" action="#" onsubmit="return false">
+    <label>Admin username<input id="username" name="username" type="text" autocomplete="username" placeholder="e.g. admin" required maxlength="80"></label>
+    <label>Admin password<input id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8" maxlength="1024"></label>
+    <label>Confirm password<input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter your password" required minlength="8" maxlength="1024"></label>
+    <p class="hint">Your credentials are stored locally as a salted PBKDF2-SHA256 hash. You can update them later in Vault &amp; Admin.</p>
+    <button type="submit">Create admin account</button>
+    <p id="message" role="status" aria-live="polite"></p>
+  </form>
+</main>
+<script src="app-core.js?v=a69b6507c25e"></script>
+<script src="vault-client.js?v=a69b6507c25e"></script>
+<script src="setup.js?v=a69b6507c25e"></script>
+</body>
+</html>

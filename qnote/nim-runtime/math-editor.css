@@ -1,0 +1,126 @@
+#qnote-math-editor { box-sizing:border-box; width:min(780px,96vw); max-width:96vw; max-height:92vh; max-height:min(92vh,92dvh); padding:0; border:1px solid #dbe3ef; border-radius:18px; color:#17243a; background:#fff; box-shadow:0 24px 90px #13244340; font:14px/1.5 system-ui,sans-serif; overflow:hidden; }
+/* Header and footer stay put; the middle scrolls (a short iPad screen, or one with its keyboard up). */
+#qnote-math-editor[open] { display:flex; flex-direction:column; }
+/* The shared dialog look (.qnote-dialog) pads the dialog itself; here header, body and footer pad themselves. */
+#qnote-math-editor.qnote-dialog { padding:0 !important; max-height:min(92vh,92dvh) !important; }
+#qnote-math-editor .math-body { flex:1 1 auto; min-height:0; overflow:auto; padding:0 24px 4px; overscroll-behavior:contain; }
+#qnote-math-editor::backdrop { background:#16243a66; }
+.math-visual-token { cursor:text; border-radius:2px; }
+.math-visual-token:hover { background:#dce9ff; }
+.math-visual-empty { outline:1px dashed #7ba3dd; min-width:.5em; }
+.math-visual-selected { background:#bdd4ff; }
+.math-preview-heading { display:flex; align-items:center; justify-content:space-between; gap:8px 12px; flex-wrap:wrap; }
+.math-preview-tools { display:flex; align-items:center; gap:10px; }
+#qnote-math-editor #math-rerender { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; font-size:12px; }
+#math-rerender svg { width:14px; height:14px; }
+#qnote-math-editor #math-rerender.math-attn { background:#2563eb; border-color:#2563eb; color:#fff; box-shadow:0 0 0 3px #2563eb33; }
+.math-preview-box { position:relative; overflow:hidden; }
+/* Typed but not drawn yet: the old drawing fades and a tap draws it again. */
+#qnote-math-editor .math-stale-cover { display:none; position:absolute; inset:0; pointer-events:none; align-items:flex-end; justify-content:center; }
+#qnote-math-editor.math-stale .math-stale-cover { display:flex; }
+#qnote-math-editor.math-stale #math-preview { opacity:.6; filter:saturate(.5); }
+.math-stale-cover span { margin-bottom:6px; padding:2px 10px; border-radius:999px; background:#17243acc; color:#fff; font-size:11.5px; }
+/* A slip, dotted under its symbols in the equation (a tap shows the fix). */
+#math-preview .math-sg-flag { border-bottom:2px dotted #e11d48; }
+/* Drawn from a draft (unfinished input): Apply waits for the real thing. */
+#math-preview.math-draft { outline:1px dashed #94a3b880; outline-offset:4px; border-radius:4px; }
+.math-preview-heading label { font-size:11px; color:#607794; }
+#math-visual-caret { position:absolute; width:2.5px; background:#2563eb; pointer-events:none; z-index:3; border-radius:1px;
+  /* Light then dark ring: stands out on a light, dark or patterned preview, whatever the theme colours it. */
+  box-shadow:0 0 0 1px rgba(255,255,255,.9),0 0 0 2px rgba(15,23,42,.55); animation:math-caret-blink 1.06s steps(1) infinite; }
+@keyframes math-caret-blink { 50% { opacity:.35; } }
+#math-visual-caret[hidden] { display:none; }
+#qnote-math-editor * { box-sizing:border-box; }
+#qnote-math-editor header { display:flex; justify-content:space-between; align-items:start; gap:12px; padding:20px 24px 14px; flex:none; }
+#qnote-math-editor h2 { margin:0; font-size:22px; letter-spacing:-.4px; }
+#qnote-math-editor p { margin:3px 0 0; color:#63738b; }
+#qnote-math-editor button, #qnote-math-menu button { cursor:pointer; font:inherit; border:1px solid #dbe3ef; border-radius:7px; background:#fff; color:inherit; padding:7px 12px; }
+#qnote-math-editor button:hover, #qnote-math-menu button:hover { background:#edf3ff; border-color:#97b7ef; }
+#qnote-math-editor :focus-visible, #qnote-math-menu :focus-visible { outline:2px solid #2563eb; outline-offset:2px; }
+#qnote-math-editor #math-close { border:0; font-size:24px; padding:0 9px; }
+.math-preview-wrap { background:#f6f9ff; border:1px solid #e0e9f8; border-radius:12px; padding:12px 18px; }
+.math-eyebrow { color:#607794; letter-spacing:1.4px; font-size:10px; font-weight:700; }
+#math-preview { min-height:84px; max-height:190px; overflow:auto; display:flex; align-items:center; justify-content:center; padding:12px; }
+#math-preview .katex { font-size:1em; }
+.math-format { display:flex; flex-wrap:wrap; gap:18px; align-items:center; margin:16px 0; }
+.math-format label { display:flex; align-items:center; gap:8px; color:#53647b; font-size:12px; }
+#qnote-math-editor input, #qnote-math-editor select, #math-source { font:inherit; border:1px solid #cbd7e7; border-radius:6px; padding:6px 8px; background:#fff; color:#17243a; }
+#math-size { width:72px; } #qnote-math-editor #math-color { width:38px; height:32px; padding:3px; }
+.math-source-label { display:flex; align-items:center; gap:8px; font-weight:600; margin-bottom:6px; flex-wrap:wrap; }
+.math-source-label > span { margin-left:auto; font-size:11px; color:#6c7e95; font-weight:400; }
+#qnote-math-editor #math-sg-chip { padding:1px 10px; border-radius:999px; font-size:11.5px; font-weight:600; border-style:dotted; border-color:#e11d48; }
+#qnote-math-editor #math-sg-chip[hidden] { display:none; }
+/* The source and its squiggles: a transparent copy of the text lies over it. */
+.math-source-wrap { position:relative; }
+.math-source-mirror { position:absolute; left:0; top:0; pointer-events:none; color:transparent; white-space:pre-wrap; overflow-wrap:break-word; word-break:break-word; overflow:hidden; border:solid transparent; box-sizing:border-box; }
+.math-source-mirror mark { background:transparent; color:transparent; text-decoration:underline wavy #e11d48; text-decoration-thickness:1.5px; text-underline-offset:3px; text-decoration-skip-ink:none; }
+/* Suggestions (completions and fixes). */
+#math-suggest { position:fixed; z-index:10001; overflow:auto; background-color:inherit; color:inherit; border:1px solid #94a3b866; border-radius:12px; box-shadow:0 14px 40px #17243a33; font:13px/1.4 system-ui,sans-serif; }
+#math-suggest[hidden] { display:none; }
+#math-suggest .math-sg-all { padding:2px 9px; font-size:11px; opacity:1; }
+.math-sg-item { display:flex; align-items:center; gap:10px; padding:6px 10px; cursor:pointer; min-height:40px; }
+.math-sg-item.math-sg-on { background:#2563eb1a; }
+.math-sg-vis { flex:0 0 44px; min-height:28px; display:grid; place-items:center; overflow:hidden; font-size:15px; }
+.math-sg-name { font-size:13.5px; }
+.math-sg-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:5px 10px; border-top:1px solid #94a3b833; font-size:11px; opacity:.65; }
+#math-suggest .math-sg-dismiss { flex:none; width:28px; height:28px; padding:0; border-color:transparent; font-size:16px; line-height:1; }
+.math-sg-text { flex:1; min-width:0; display:grid; gap:1px; }
+.math-sg-text code { font:11.5px ui-monospace,Consolas,monospace; opacity:.6; }
+.math-sg-text .math-sg-diff { opacity:1; }
+.math-sg-text small { opacity:.7; font-size:11.5px; }
+.math-sg-text strong { font-size:13px; }
+.math-sg-diff { overflow-wrap:anywhere; }
+.math-sg-diff del { color:#b91c1c; text-decoration:line-through; } .math-sg-diff ins { color:#15803d; text-decoration:none; font-weight:600; }
+.math-sg-acts { display:flex; flex-direction:column; gap:4px; flex:none; }
+#math-suggest button { cursor:pointer; font:inherit; font-size:12px; border:1px solid #94a3b866; border-radius:7px; background:transparent; color:inherit; padding:4px 10px; }
+#math-suggest .math-sg-accept { background:#2563eb !important; border-color:#2563eb !important; color:#fff !important; }
+#math-suggest .math-sg-dismiss { opacity:.75; }
+#qnote-math-editor #math-source { position:relative; z-index:0; display:block; width:100%; resize:vertical; min-height:76px; font:14px/1.6 ui-monospace,Consolas,monospace; }
+.math-source-mirror { z-index:1; }
+#math-error { min-height:24px; color:#b64036; font-size:12px; max-height:54px; overflow:auto; }
+.math-keyboard-heading { display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; margin:8px 0; }
+#math-tabs { display:flex; gap:3px; min-width:0; overflow-x:auto; scrollbar-width:none; }
+#math-tabs::-webkit-scrollbar { display:none; }
+#qnote-math-editor #math-tabs button { flex:none; }
+#qnote-math-editor #math-tabs button { font-size:12px; padding:6px 9px; border-color:transparent; }
+#qnote-math-editor #math-tabs button[aria-pressed=true] { background:#eaf1ff; color:#205ecf; }
+#qnote-math-editor #math-search { width:160px; font-size:12px; }
+#math-keys { display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:6px; max-height:205px; max-height:min(205px,30vh); overflow:auto; padding:3px; }
+#qnote-math-editor #math-keys button { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:64px; gap:5px; padding:8px 4px; overflow:hidden; }
+#math-keys small { font:10px/1.2 system-ui,sans-serif; color:#708096; }
+#qnote-math-editor footer { flex:none; padding:12px 24px 16px; border-top:1px solid #e6ecf4; display:flex; gap:9px; align-items:center; background:inherit; }
+#qnote-math-editor footer span { flex:1; color:#708096; font-size:11px; }
+#qnote-math-editor #math-apply { color:white; background:#2563eb; border-color:#2563eb; }
+#qnote-math-editor #math-apply:disabled { opacity:.45; cursor:default; }
+#qnote-math-menu { position:fixed; z-index:10000; background:white; border:1px solid #dbe3ef; box-shadow:0 8px 30px #17243a33; border-radius:10px; padding:5px; min-width:210px; font:13px/1.5 system-ui,sans-serif; }
+#qnote-math-menu button { display:block; width:100%; text-align:left; border:0; }
+/* Tablets in portrait and small windows. */
+@media (max-width:760px) {
+  #qnote-math-editor header { padding:14px 16px 10px; } #qnote-math-editor .math-body { padding:0 16px 4px; } #qnote-math-editor footer { padding:10px 16px 12px; }
+  #qnote-math-editor h2 { font-size:19px; } .math-format { gap:10px 14px; margin:12px 0; }
+  .math-source-label > span { flex-basis:100%; margin-left:0; }
+}
+/* Phones: a full-screen sheet; big enough keys for a finger. */
+@media (max-width:540px) {
+  #qnote-math-editor.qnote-dialog, #qnote-math-editor { width:100vw; max-width:100vw; max-height:100dvh !important; border-radius:16px 16px 0 0; }
+  #qnote-math-editor header p { display:none; }
+  .math-eyebrow { display:none; }
+  .math-preview-wrap { padding:8px 10px; } #math-preview { min-height:64px; max-height:150px; }
+  .math-format label { font-size:11.5px; } .math-format .math-check { flex-basis:100%; }
+  .math-source-label > span { display:none; }
+  .math-keyboard-heading { flex-direction:column; } #qnote-math-editor #math-search { width:100%; }
+  #math-keys { grid-template-columns:repeat(auto-fill,minmax(76px,1fr)); max-height:none; }
+  #qnote-math-editor #math-keys button { min-height:58px; }
+  #qnote-math-editor footer span { display:none; } #qnote-math-editor footer button { flex:1; min-height:42px; }
+}
+/* Short screens (an iPad in landscape with its keyboard up): less preview, fewer key rows. */
+@media (max-height:620px) {
+  #qnote-math-editor header { padding-top:10px; padding-bottom:6px; } #qnote-math-editor header p { display:none; }
+  #math-preview { min-height:56px; max-height:120px; } #math-keys { max-height:150px; } .math-format { margin:8px 0; }
+}
+/* iOS: a field with text under 16px zooms the page when focused; the big
+   blurred shadow is costly to composite on an iPad. */
+@supports (-webkit-touch-callout: none) {
+  #qnote-math-editor input, #qnote-math-editor select, #qnote-math-editor textarea, #math-visual-input { font-size:16px !important; }
+  #qnote-math-editor { box-shadow:0 8px 28px #13244333; }
+}

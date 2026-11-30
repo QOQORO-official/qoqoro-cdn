@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' 'sha256-2GDPnPocj6+Kx0O+mD1xZb8U2OlaXkfl1iRVavoKIg8='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' blob: https:; worker-src 'self' blob:; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qoslides</title><link rel="stylesheet" href="style.css"><script defer src="nim-runtime/start.js"></script></head>
+<body>
+
+
+<nav id="toolbar" aria-label="Ribbon">
+  <div id="ribbon-tabs" role="tablist">
+    <span class="brand" title="Qoslides"><span class="brand-icon">Q</span>Qoslides</span>
+    <button class="rtab" data-tab="file">File</button><button class="rtab active" data-tab="home">Home</button><button class="rtab" data-tab="insert">Insert</button>
+    <button class="rtab" data-tab="design">Design</button><button class="rtab" data-tab="arrange">Arrange</button>
+    <button class="rtab" data-tab="view">View</button><button class="rtab" data-tab="show">Slide Show</button>
+    <span class="spacer"></span>
+    <span id="filename" title="Rename on the File tab">Untitled presentation</span><span id="dirty" title="Unsaved changes"></span>
+    <button id="save" class="quick" title="Save as .qoslides (Ctrl+S)" aria-label="Save"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 2.5h9l2 2v9h-11z"/><path d="M5 2.5v4h6v-4M5 13.5v-4h6v4"/></svg></button>
+    <button id="present" class="quick present" title="Present from the current slide (F5: from the start)">▶ Present</button>
+  </div>
+  <div class="rpanel" data-tab="file">
+    <div class="rgroup"><div class="rgroup-body">
+      <button id="new" class="big" title="New presentation"><span class="ico">🗋</span>New</button>
+      <button id="templates" class="big" title="Start from a designed template"><span class="ico">✦</span>Templates</button>
+      <button id="open" class="big" title="Open a .pptx or .qoslides file"><span class="ico">📂</span>Open</button>
+    </div><div class="rgroup-name">Presentation</div></div>
+    <div class="rgroup"><div class="rgroup-body">
+      <button id="save-2" class="big" title="Save as .qoslides (Ctrl+S)"><span class="ico">💾</span>Save</button>
+      <button id="export" class="big" title="Download as PowerPoint (.pptx)"><span class="ico">⇩</span>Export PPTX</button>
+    </div><div class="rgroup-name">Save</div></div>
+    <div class="rgroup"><div class="rgroup-body"><label class="name-field">Name<input id="title-input" value="Untitled presentation" spellcheck="false"></label></div><div class="rgroup-name">Presentation name</div></div>
+  </div>
+  <div class="rpanel active" data-tab="home">
+    <div class="rgroup"><div class="rgroup-body"><div class="stack">
+      <button id="undo" class="sq tall" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button><button id="redo" class="sq tall" title="Redo (Ctrl+Y)" aria-label="Redo">↷</button>
+    </div></div><div class="rgroup-name">History</div></div>
+    <div class="rgroup"><div class="rgroup-body">
+      <div class="split"><button id="add-slide" class="big" title="New slide (Ctrl+M)"><span class="ico">＋</span>New slide</button><button id="add-slide-menu" class="split-arrow" title="Choose a layout">▾</button></div>
+      <div class="stack"><button id="dup-slide-2" title="Duplicate this slide">⎘ Duplicate</button><button id="del-slide-2" title="Delete this slide">🗑 Delete</button></div>
+    </div><div class="rgroup-name">Slides</div></div>
+    <div class="rgroup text-tools"><div class="rgroup-body">
+      <div class="stack">
+        <div class="row"><select id="fmt-font" title="Font" aria-label="Font"></select><button id="fmt-size-down" class="sq" title="Smaller (Ctrl+[)">A−</button><input id="fmt-size" type="number" min="1" max="400" title="Font size" aria-label="Font size"><button id="fmt-size-up" class="sq" title="Larger (Ctrl+])">A+</button></div>
+        <div class="row"><button id="fmt-bold" class="sq" title="Bold (Ctrl+B)"><b>B</b></button><button id="fmt-italic" class="sq" title="Italic (Ctrl+I)"><i>I</i></button><button id="fmt-underline" class="sq" title="Underline (Ctrl+U)"><u>U</u></button><button id="fmt-strike" class="sq" title="Strikethrough"><s>S</s></button>
+          <label class="swatch" title="Text colour"><span>A</span><input id="fmt-color" type="color" value="#000000"></label></div>
+      </div>
+    </div><div class="rgroup-name">Font</div></div>
+    <div class="rgroup text-tools"><div class="rgroup-body"><div class="stack">
+      <div class="row"><button class="sq" data-align="left" title="Align left"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="2" y1="3" x2="14" y2="3"/><line x1="2" y1="6.5" x2="10" y2="6.5"/><line x1="2" y1="10" x2="14" y2="10"/><line x1="2" y1="13.5" x2="10" y2="13.5"/></svg></button><button class="sq" data-align="center" title="Centre"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="2" y1="3" x2="14" y2="3"/><line x1="4" y1="6.5" x2="12" y2="6.5"/><line x1="2" y1="10" x2="14" y2="10"/><line x1="4" y1="13.5" x2="12" y2="13.5"/></svg></button><button class="sq" data-align="right" title="Align right"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="2" y1="3" x2="14" y2="3"/><line x1="6" y1="6.5" x2="14" y2="6.5"/><line x1="2" y1="10" x2="14" y2="10"/><line x1="6" y1="13.5" x2="14" y2="13.5"/></svg></button><button class="sq" data-align="justify" title="Justify"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="2" y1="3" x2="14" y2="3"/><line x1="2" y1="6.5" x2="14" y2="6.5"/><line x1="2" y1="10" x2="14" y2="10"/><line x1="2" y1="13.5" x2="14" y2="13.5"/></svg></button></div>
+      <div class="row"><button class="sq" data-anchor="top" title="Top"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="2" y1="2" x2="14" y2="2"/><line x1="5" y1="6" x2="11" y2="6"/><line x1="5" y1="9" x2="11" y2="9"/></svg></button><button class="sq" data-anchor="center" title="Middle"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="5" y1="5" x2="11" y2="5"/><line x1="2" y1="8" x2="14" y2="8"/><line x1="5" y1="11" x2="11" y2="11"/></svg></button><button class="sq" data-anchor="bottom" title="Bottom"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="5" y1="7" x2="11" y2="7"/><line x1="5" y1="10" x2="11" y2="10"/><line x1="2" y1="14" x2="14" y2="14"/></svg></button></div>
+    </div></div><div class="rgroup-name">Paragraph</div></div>
+    <div class="rgroup"><div class="rgroup-body">
+      <button id="add-text" class="big" title="Text box"><span class="ico">T</span>Text box</button>
+      <button id="shapes-btn" class="big" title="Shapes"><span class="ico">◆</span>Shapes ▾</button>
+      <div class="stack shape-tools"><label class="swatch wide" title="Shape fill"><span>Fill</span><input id="fmt-fill" type="color" value="#dae9ff"></label><label class="swatch wide" title="Shape outline"><span>Outline</span><input id="fmt-stroke" type="color" value="#3478db"></label></div>
+    </div><div class="rgroup-name">Drawing</div></div>
+  </div>
+  <div class="rpanel" data-tab="insert">
+    <div class="rgroup"><div class="rgroup-body">
+      <button id="add-slide-2" class="big" title="New slide"><span class="ico">＋</span>Slide</button>
+      <button id="add-text-2" class="big" title="Text box"><span class="ico">T</span>Text box</button>
+      <button id="add-image" class="big" title="Picture from this device (or paste / drop one)"><span class="ico">🖼</span>Picture</button>
+      <button id="shapes-btn-2" class="big" title="Shapes"><span class="ico">◆</span>Shapes ▾</button>
+      <button id="add-table" class="big" title="Table"><span class="ico">▦</span>Table</button>
+      <button id="add-shape" class="big" title="Rectangle"><span class="ico">▭</span>Rectangle</button>
+    </div><div class="rgroup-name">Insert</div></div>
+  </div>
+  <div class="rpanel" data-tab="design">
+    <div class="rgroup"><div class="rgroup-body"><div id="theme-strip"></div></div><div class="rgroup-name">Themes</div></div>
+    <div class="rgroup"><div class="rgroup-body"><div class="stack">
+      <label class="swatch wide" title="Background colour of this slide"><span>Background</span><input id="slide-background" type="color" value="#ffffff"></label>
+      <button id="background-all" title="Use this background on every slide">Apply to all</button>
+    </div></div><div class="rgroup-name">Background</div></div>
+    <div class="rgroup"><div class="rgroup-body"><div class="stack">
+      <button id="size-wide" title="Widescreen 16:9 (1280 × 720)">▭ 16:9</button><button id="size-standard" title="Standard 4:3 (960 × 720)">▢ 4:3</button>
+    </div></div><div class="rgroup-name">Slide size</div></div>
+  </div>
+  <div class="rpanel" data-tab="arrange">
+    <div class="rgroup"><div class="rgroup-body">
+      <button id="bring-front" class="big"><span class="ico">⧉</span>Bring to front</button><button id="send-back" class="big"><span class="ico">⧈</span>Send to back</button>
+      <button id="duplicate-object" class="big" title="Duplicate (Ctrl+D)"><span class="ico">⎘</span>Duplicate</button><button id="delete-object" class="big" title="Delete (Del)"><span class="ico">🗑</span>Delete</button>
+    </div><div class="rgroup-name">Object</div></div>
+    <div class="rgroup"><div class="rgroup-body"><div class="stack">
+      <div class="row"><button class="sq" data-alignobj="left" title="Align to slide left">⇤</button><button class="sq" data-alignobj="hcenter" title="Centre horizontally">↔</button><button class="sq" data-alignobj="right" title="Align to slide right">⇥</button></div>
+      <div class="row"><button class="sq" data-alignobj="top" title="Align to slide top">⤒</button><button class="sq" data-alignobj="vcenter" title="Centre vertically">↕</button><button class="sq" data-alignobj="bottom" title="Align to slide bottom">⤓</button></div>
+    </div></div><div class="rgroup-name">Align</div></div>
+  </div>
+  <div class="rpanel" data-tab="show">
+    <div class="rgroup"><div class="rgroup-body">
+      <button id="present-start" class="big" title="From the beginning (F5)"><span class="ico">⏮</span>From beginning</button>
+      <button id="present-current" class="big" title="From the current slide (Shift+F5)"><span class="ico">▶</span>From current slide</button>
+    </div><div class="rgroup-name">Start slide show</div></div>
+  </div>
+  <div class="rpanel" data-tab="view">
+    <div class="rgroup"><div class="rgroup-body">
+      <button id="fit" class="big" title="Fit the slide to the window"><span class="ico">⤢</span>Fit</button>
+      <button id="toggle-notes" class="big"><span class="ico">✎</span>Notes</button>
+      <button id="toggle-format" class="big"><span class="ico">☰</span>Format pane</button>
+    </div><div class="rgroup-name">View</div></div>
+  </div>
+</nav>
+
+<main>
+  <aside id="slides-panel" aria-label="Slides">
+    <div id="slides"></div>
+    <button id="add-slide-bottom" class="add-slide-bottom">＋ New slide</button>
+    <div class="slide-actions"><button id="slide-up" title="Move slide up">↑</button><button id="slide-down" title="Move slide down">↓</button><button id="duplicate-slide" title="Duplicate slide">Duplicate</button><button id="delete-slide" title="Delete slide">Delete</button></div>
+  </aside>
+  <section id="workspace" aria-label="Slide workspace">
+    <div id="canvas-area"><div id="stage" role="region" aria-label="Current slide"></div></div>
+    <div id="overlay" aria-hidden="true"></div>
+    <div id="notes-panel"><textarea id="notes" placeholder="Click to add speaker notes"></textarea></div>
+  </section>
+  <aside id="inspector" aria-label="Format">
+    <div class="pane-head"><span>Format</span><button id="close-format" class="icon-btn" title="Hide the Format pane">×</button></div>
+    <details open><summary>Slide</summary>
+      <label>Name<input id="slide-name"></label>
+      <div class="pair"><label>Width<input id="deck-width" type="number" min="1" max="2000000"></label><label>Height<input id="deck-height" type="number" min="1" max="2000000"></label></div>
+      <button id="resize-deck">Apply size</button>
+    </details>
+    <details open><summary>Selection</summary>
+      <select id="objects" aria-label="Select object"><option value="">No selection</option></select>
+      <div id="object-properties" hidden>
+        <label>Name<input id="object-name"></label>
+        <div class="pair"><label>X<input id="object-x" type="number" step="1"></label><label>Y<input id="object-y" type="number" step="1"></label></div>
+        <div class="pair"><label>Width<input id="object-width" type="number" min="1"></label><label>Height<input id="object-height" type="number" min="1"></label></div>
+        <div class="pair"><label>Rotation°<input id="object-rotation" type="number" step="1"></label><label>Line width<input id="object-strokeWidth" type="number" min="0" step="0.5"></label></div>
+        <div class="pair"><label>Fill<input id="object-fill" placeholder="#FFFFFF or none"></label><label>Line<input id="object-stroke" placeholder="#000000 or none"></label></div>
+        <div class="pair"><label class="check"><input id="object-flipH" type="checkbox">Flip H</label><label class="check"><input id="object-flipV" type="checkbox">Flip V</label></div>
+        <div id="text-properties"><label>Text<textarea id="object-text" rows="4"></textarea></label>
+          <div class="pair"><label>Font size<input id="object-fontSize" type="number" min="1" max="1000"></label><label>Text colour<input id="object-color" placeholder="#000000"></label></div><label class="check"><input id="object-bold" type="checkbox">Bold</label></div>
+        <div id="table-properties" hidden></div>
+      </div>
+    </details>
+    <details id="warnings-panel"><summary>Conversion &amp; preview notes <span id="warning-count"></span></summary><ul id="warnings"></ul></details>
+  </aside>
+</main>
+
+<footer>
+  <span id="position"></span><span class="sep"></span><span id="status" role="status">Starting Qoslides…</span>
+  <span class="spacer"></span>
+  <button id="footer-notes" class="flat" title="Show or hide speaker notes">✎ Notes</button>
+  <button id="zoom-out" class="flat" title="Zoom out">−</button><input id="zoom" type="range" min="10" max="200" value="70" aria-label="Zoom"><button id="zoom-in" class="flat" title="Zoom in">+</button>
+  <span id="zoom-value">70%</span><button id="fit-2" class="flat" title="Fit slide to window">⤢</button>
+</footer>
+<div id="nim-console" role="alert"></div>
+<div id="menu" class="menu" hidden></div>
+<dialog id="gallery"><div class="gallery-head"><h2 id="gallery-title">Choose</h2><button id="gallery-close" class="icon-btn" aria-label="Close">×</button></div><div id="gallery-body"></div></dialog>
+<input id="file-input" type="file" accept=".pptx,.qoslides,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/json" hidden>
+<input id="image-input" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/bmp" hidden>
+</body></html>
