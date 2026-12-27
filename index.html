@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>QoWrite — Browser Word Processor (No Server)</title>
+  <title>QoWrite in your browser</title>
+  <meta name="description" content="A word processor with real pages, in the browser. Your files stay on your device.">
   <style>
     html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #f3f4f6; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
     #app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
@@ -14,6 +15,8 @@
     #topbar button, #topbar a { font: inherit; font-size: 12px; color: #f9fafb; background: #1f2937; border: 1px solid #374151; border-radius: 6px; padding: 4px 10px; cursor: pointer; text-decoration: none; }
     #topbar button:hover, #topbar a:hover { background: #374151; }
     #status { font-size: 12px; color: #9ca3af; }
+    #topbar .brand, #topbar button, #topbar a { white-space: nowrap; }
+    @media (max-width: 760px) { #topbar { padding: 6px 8px; gap: 6px; } #topbar .badge, #status { display: none; } #topbar button, #topbar a { padding: 6px 8px; } }
     #notes { flex: 1; min-height: 0; width: 100%; }
   </style>
 </head>
@@ -21,16 +24,17 @@
   <div id="app">
     <div id="topbar">
       <span class="brand">QoWrite</span>
-      <span class="badge">No Server · 100% Browser WASM</span>
+      <span class="badge">Runs in your browser</span>
       <span id="status">Loading editor…</span>
       <span class="spacer"></span>
       <button id="btn-new" type="button">New</button>
       <button id="btn-download" type="button">Download .qnote</button>
-      <a href="https://github.com/QOQORO-official/qoqoro-cdn" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/QOQORO-official/qoqoro#download" target="_blank" rel="noopener">Get the app</a>
+      <a href="https://github.com/QOQORO-official/qoqoro-cdn" target="_blank" rel="noopener">Put it on your site</a>
     </div>
     <div id="notes"></div>
   </div>
-  <script src="https://cdn.jsdelivr.net/gh/QOQORO-official/qoqoro-cdn@6adeaafcae3e3c72c88923689151d9030d3a1d42/qoqoro.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/QOQORO-official/qoqoro-cdn@0db3ead2714af1ee1520a611f1f0ca1bb2ac56fc/qoqoro.js"></script>
   <script type="module">
     const statusEl = document.getElementById('status');
     const editor = QOQORO.mount('#notes', {
@@ -38,7 +42,7 @@
       filename: 'document.qnote'
     });
     await editor.ready;
-    statusEl.textContent = 'Ready (local mode — files stay on your device)';
+    statusEl.textContent = 'Ready. Your files stay on your device.';
 
     document.getElementById('btn-new').addEventListener('click', async () => {
       await editor.load(QOQORO.EMPTY_DOCUMENT);
