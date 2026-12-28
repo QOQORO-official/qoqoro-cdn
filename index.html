@@ -16,7 +16,7 @@
     #topbar button:hover, #topbar a:hover { background: #374151; }
     #status { font-size: 12px; color: #9ca3af; }
     #topbar .brand, #topbar button, #topbar a { white-space: nowrap; }
-    @media (max-width: 760px) { #topbar { padding: 6px 8px; gap: 6px; } #topbar .badge, #status { display: none; } #topbar button, #topbar a { padding: 6px 8px; } }
+    @media (max-width: 760px) { #topbar { padding: 6px 8px; gap: 6px; } #topbar .badge, #status, #topbar a:last-child { display: none; } #topbar button, #topbar a { padding: 6px 8px; } }
     #notes { flex: 1; min-height: 0; width: 100%; }
   </style>
 </head>
@@ -34,7 +34,7 @@
     </div>
     <div id="notes"></div>
   </div>
-  <script src="https://cdn.jsdelivr.net/gh/QOQORO-official/qoqoro-cdn@0db3ead2714af1ee1520a611f1f0ca1bb2ac56fc/qoqoro.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/QOQORO-official/qoqoro-cdn@e5177abd9a71441947aa2ae517217e29755e19b0/qoqoro.js"></script>
   <script type="module">
     const statusEl = document.getElementById('status');
     const editor = QOQORO.mount('#notes', {
